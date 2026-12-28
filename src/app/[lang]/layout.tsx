@@ -23,6 +23,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   
   return {
     metadataBase: new URL(baseUrl),
+    other: {
+      "google-adsense-account": "ca-pub-9279583389810634",
+    },
     title: {
       default: title,
       template: "%s | East Park",
@@ -110,7 +113,14 @@ export default async function RootLayout({
   const resolvedParams = await params;
   return (
     <html lang={resolvedParams.lang}>
-      <body>{children}</body>
+      <body>
+        <template
+          dangerouslySetInnerHTML={{
+            __html: '<script src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9279583389810634"></script>',
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }
