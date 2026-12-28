@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
+import { getSiteNotices } from "@/i18n/site-notices";
 import CookiesClient from "./CookiesClient";
 
-export const metadata: Metadata = {
-  title: "Cookie 设置 | Pozos Azules 旅行指南",
-  description: "管理您的 Cookie 偏好设置",
-};
+type Props = { params: Promise<{ lang: string }> };
 
-export default async function CookiesPage({ params }: { params: Promise<{ lang: string }> }) {
-  const resolvedParams = await params;
-  return <CookiesClient lang={resolvedParams.lang} />;
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { lang } = await params;
+  const copy = getSiteNotices(lang);
+  return { title: copy.cookiesTitle, description: copy.cookiesDescription };
+}
+
+export default async function CookiesPage({ params }: Props) {
+  const { lang } = await params;
+  return <CookiesClient lang={lang} />;
 }
